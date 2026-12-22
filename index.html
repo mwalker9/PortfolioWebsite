@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Walker — Portfolio</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #2563eb;
+      --border: #e4e4e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, section, footer {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.5rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h3 { margin-bottom: 0.4rem; font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skills span {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <strong>Michael Walker</strong>
+      <div>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>Hi, I'm Michael Walker — I build clean, useful work.</h1>
+      <p>Short two-sentence intro about your role, what you help clients or teams solve, and the type of projects you want next.</p>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section id="work">
+    <h2>Selected Work</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Project One</h3>
+        <p>Describe the goal, what you created, and one concrete result (for example, time saved or growth).</p>
+        <a href="#">View project →</a>
+      </article>
+      <article class="card">
+        <h3>Project Two</h3>
+        <p>Describe the goal, what you created, and one concrete result.</p>
+        <a href="#">View project →</a>
+      </article>
+      <article class="card">
+        <h3>Project Three</h3>
+        <p>Describe the goal, what you created, and one concrete result.</p>
+        <a href="#">View project →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About &amp; Skills</h2>
+    <p style="color: var(--muted); margin-bottom: 1rem;">Add a short paragraph on your background, how you work, and what tools you use most.</p>
+    <div class="skills">
+      <span>Skill 1</span>
+      <span>Skill 2</span>
+      <span>Skill 3</span>
+      <span>Skill 4</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="color: var(--muted);">Email me at <a href="mailto:you@example.com">you@example.com</a> or connect on LinkedIn and GitHub.</p>
+  </section>
+
+  <footer>
+    © 2026 Michael Walker
+  </footer>
+</body>
+</html>
