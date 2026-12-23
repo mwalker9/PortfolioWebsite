@@ -3,153 +3,526 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Michael Walker — Portfolio</title>
+  <title>Michael Walker — Data Platform Engineer</title>
+  <meta
+    name="description"
+    content="Michael Walker — Data Platform Engineer specializing in lakehouse architecture, streaming and batch ingestion, transformation frameworks, and cloud infrastructure."
+  />
+  <link rel="canonical" href="https://withmichaelwalker.com" />
+  <meta property="og:title" content="Michael Walker — Data Platform Engineer" />
+  <meta
+    property="og:description"
+    content="Curriculum vitae and selected architecture work of Michael Walker, Data Platform Engineer."
+  />
+  <meta property="og:url" content="https://withmichaelwalker.com" />
+  <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
-      --accent: #2563eb;
-      --border: #e4e4e7;
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-hover: #172033;
+      --border: #233047;
+      --text: #e6edf7;
+      --muted: #98a6bd;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    header, section, footer {
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
       max-width: 920px;
       margin: 0 auto;
-      padding: 2.5rem 1.25rem;
+      padding: 0 1.5rem;
     }
-    nav {
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 15, 23, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 2.5rem;
+      height: 62px;
     }
-    nav a {
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
       color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
       text-decoration: none;
-      margin-left: 1.25rem;
-      font-size: 0.95rem;
     }
-    nav a:hover { color: var(--text); }
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.15;
-      margin-bottom: 1rem;
+
+    .hero {
+      padding: 4rem 0 2.75rem;
+      border-bottom: 1px solid var(--border);
     }
-    .hero p {
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.9rem;
+    }
+
+    .summary {
       color: var(--muted);
-      max-width: 58ch;
+      font-size: 1.05rem;
+      max-width: 66ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.35rem;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 0.86rem;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
       margin-bottom: 1.5rem;
     }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.7rem 1.25rem;
-      border-radius: 8px;
-      text-decoration: none;
+
+    .role {
+      margin-bottom: 2.25rem;
+    }
+
+    .role:last-child {
+      margin-bottom: 0;
+    }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .role h3 {
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .role-date {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .role-org {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .bullets {
+      padding-left: 1.2rem;
+      color: #d1dbed;
+      font-size: 0.95rem;
+    }
+
+    .bullets li {
+      margin-bottom: 0.45rem;
+    }
+
+    .bullets strong {
+      color: var(--text);
       font-weight: 600;
     }
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 1.25rem;
-    }
-    .grid {
+
+    .projects {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 10px;
+      padding: 1.35rem 1.45rem;
     }
-    .card h3 { margin-bottom: 0.4rem; font-size: 1.1rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
-    .card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-    .skills {
+
+    .card-top {
       display: flex;
+      justify-content: space-between;
+      align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
+      margin-bottom: 0.5rem;
     }
-    .skills span {
+
+    .card h3 {
+      font-size: 1.06rem;
+    }
+
+    .outcome {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.18rem 0.52rem;
+      border-radius: 5px;
+    }
+
+    .arch {
+      background: #080c13;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #c7d4e8;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-top: 1.25rem;
+    }
+
+    .skills-table {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-group {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 1.05rem 1.15rem;
     }
-    footer {
-      color: var(--muted);
+
+    .skill-group h3 {
+      font-size: 0.84rem;
+      font-family: var(--mono);
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-group p {
       font-size: 0.9rem;
-      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      padding: 2rem 0 2.75rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #0369a1;
+        --accent-soft: #e0f2fe;
+      }
+
+      header,
+      .arch {
+        display: none;
+      }
+
+      body {
+        font-size: 10.5pt;
+        line-height: 1.45;
+      }
+
+      .hero,
+      section {
+        padding: 1.15rem 0;
+      }
+
+      a {
+        color: var(--text);
+        text-decoration: none;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <nav>
-      <strong>Michael Walker</strong>
-      <div>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-    <div class="hero">
-      <h1>Hi, I'm Michael Walker — I build clean, useful work.</h1>
-      <p>Short two-sentence intro about your role, what you help clients or teams solve, and the type of projects you want next.</p>
-      <a class="btn" href="#contact">Get in touch</a>
+    <div class="container nav">
+      <a class="brand" href="#">Michael Walker</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#architecture">Systems</a>
+        <a href="#skills">Stack</a>
+        <a href="#education">Education</a>
+      </nav>
     </div>
   </header>
 
-  <section id="work">
-    <h2>Selected Work</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Project One</h3>
-        <p>Describe the goal, what you created, and one concrete result (for example, time saved or growth).</p>
-        <a href="#">View project →</a>
-      </article>
-      <article class="card">
-        <h3>Project Two</h3>
-        <p>Describe the goal, what you created, and one concrete result.</p>
-        <a href="#">View project →</a>
-      </article>
-      <article class="card">
-        <h3>Project Three</h3>
-        <p>Describe the goal, what you created, and one concrete result.</p>
-        <a href="#">View project →</a>
-      </article>
-    </div>
-  </section>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Data Platform Engineer</div>
+      <h1>Michael Walker</h1>
+      <p class="summary">
+        Data platform engineer focused on low-latency
+        ingestion, and self-serve transformation infrastructure. Designs
+        version-controlled data systems with strict SLAs, predictable cloud
+        unit economics, and clear producer-to-consumer ownership.
+      </p>
+      <div class="meta-bar">
+        <span>Kansas City Metro</span>
+        <!-- Maybe add an email here later -->
+        <a href="https://github.com/mwalker9" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/michaelwdata/" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
 
-  <section id="about">
-    <h2>About &amp; Skills</h2>
-    <p style="color: var(--muted); margin-bottom: 1rem;">Add a short paragraph on your background, how you work, and what tools you use most.</p>
-    <div class="skills">
-      <span>Skill 1</span>
-      <span>Skill 2</span>
-      <span>Skill 3</span>
-      <span>Skill 4</span>
-    </div>
-  </section>
+    <section id="experience">
+      <h2>Experience</h2>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p style="color: var(--muted);">Email me at <a href="mailto:you@example.com">you@example.com</a> or connect on LinkedIn and GitHub.</p>
-  </section>
+      <article class="role">
+        <div class="role-head">
+          <h3>Senior Data Engineer</h3>
+          <span class="role-date">2023 — Present</span>
+        </div>
+        <div class="role-org">Arvest Bank</div>
+        <ul class="bullets">
+          <li>
+            Architected and implemented a reusable data modelling and extraction platform using Airflow and dbt.
+          </li>
+          <li>
 
-  <footer>
-    © 2026 Michael Walker
+          </li>
+          <li>
+
+          </li>
+        </ul>
+      </article>
+
+      <article class="role">
+        <div class="role-head">
+          <h3>Data Engineer</h3>
+          <span class="role-date">2020 — 2023</span>
+        </div>
+        <div class="role-org">[Previous Company] · Analytics &amp; Core Data</div>
+        <ul class="bullets">
+          <li>
+
+          </li>
+          <li>
+
+          </li>
+          <li>
+
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="architecture">
+      <h2>Selected Systems</h2>
+
+      <div class="projects">
+        <article class="card">
+          <div class="card-top">
+            <h3>Multi-Source CDC Lakehouse</h3>
+            <span class="outcome">6 hr batch -&gt; &lt; 5 min freshness</span>
+          </div>
+          <p>
+            Replaced nightly database dumps with Debezium change streams landing
+            Avro events into partitioned Iceberg tables with automated snapshot
+            expiration, file compaction, and backward-compatible schema evolution.
+          </p>
+          <div class="tags">
+            <span class="tag">Kafka</span>
+            <span class="tag">Debezium</span>
+            <span class="tag">Apache Iceberg</span>
+            <span class="tag">PySpark</span>
+            <span class="tag">Terraform</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Incremental Transformation &amp; FinOps Layer</h3>
+            <span class="outcome">-38% monthly warehouse compute</span>
+          </div>
+          <p>
+            Refactored high-volume full-refresh models into partitioned
+            incremental pipelines, enforced query timeouts and role-based
+            warehouse sizing, and surfaced cost per model in weekly engineering reviews.
+          </p>
+          <div class="tags">
+            <span class="tag">dbt Core</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Snowflake / BigQuery</span>
+            <span class="tag">GitHub Actions</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Producer Schema Contracts &amp; Lineage</h3>
+            <span class="outcome">-65% downstream schema breaks</span>
+          </div>
+          <p>
+            Validated event and API payloads at ingestion boundaries before
+            promoting records to silver tables, routing malformed payloads to
+            dead-letter storage with runbook-linked alerts.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Apache Airflow</span>
+            <span class="tag">Docker</span>
+          </div>
+        </article>
+      </div>
+
+
+    </section>
+
+    <section id="skills">
+      <h2>Technical Stack</h2>
+
+      <div class="skills-table">
+        <div class="skill-group">
+          <h3>Languages &amp; Compute</h3>
+          <p>Python, SQL, Bash</p>
+        </div>
+        <div class="skill-group">
+          <h3>Storage &amp; Modeling</h3>
+          <p>BigQuery, dbt Core, Postgres</p>
+        </div>
+        <div class="skill-group">
+          <h3>Orchestration &amp; Quality</h3>
+          <p>Apache Airflow</p>
+        </div>
+        <div class="skill-group">
+          <h3>Cloud &amp; Infrastructure</h3>
+          <p>AWS / GCP, Terraform, Docker, IAM / RBAC, FinOps</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="edu-row">
+        <strong>M.S. Information Technology, Enterprise Software Development</strong>
+        <span class="role-date">2018</span>
+      </div>
+      <div class="role-org">American Public University</div>
+
+      <div class="edu-row">
+        <strong>B.S. Computer Science</strong>
+        <span class="role-date">2015</span>
+      </div>
+      <div class="role-org">Brigham Young University</div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>&copy; 2026 Michael Walker</span>
+    <span>withmichaelwalker.com</span>
   </footer>
 </body>
 </html>
+
